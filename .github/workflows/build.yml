@@ -10,10 +10,11 @@ jobs:
       - name: herramientas
         run: |
           echo "BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)" >> $GITHUB_ENV
-          echo "PL=$(ls -d $ANDROID_HOME/platforms/* | tail -1)" >> $GITHUB_ENV
+          echo "PL=$(ls -d $ANDROID_HOME/platforms/* | grep -v beta | tail -1)" >> $GITHUB_ENV
       - name: iconos
         run: |
           sudo apt-get -y install imagemagick >/dev/null 2>&1
+          mkdir -p android/res/mipmap-xxxhdpi android/res/drawable
           convert -size 512x512 xc:'#0d1117' -fill '#7ee787' -gravity center -pointsize 200 -annotate 0 'FT' android/res/mipmap-xxxhdpi/ic_launcher.png
           convert -size 320x180 xc:'#0d1117' -fill '#7ee787' -gravity center -pointsize 44 -annotate 0 'FUTBOL TV' android/res/drawable/banner.png
       - name: compilar
