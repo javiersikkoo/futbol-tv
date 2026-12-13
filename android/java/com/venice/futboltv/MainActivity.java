@@ -2,6 +2,8 @@ package com.venice.futboltv;
 
 import android.app.Activity;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.view.Gravity;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +14,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
 public class MainActivity extends Activity {
     private static final String URL = "https://futbol.jmariscalserrano.workers.dev";
@@ -19,6 +22,7 @@ public class MainActivity extends Activity {
     private FrameLayout root, capa;
     private View video;
     private WebChromeClient.CustomViewCallback cb;
+    private TextView splash;
 
     @Override
     protected void onCreate(Bundle st) {
@@ -32,10 +36,14 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
+        s.setUserAgentString(s.getUserAgentString() + " LaGrada/1.3");
         web.setBackgroundColor(0xFF06080A);
         web.setWebViewClient(new WebViewClient() {
             @Override
-            public void onPageFinished(WebView v, String u) { inmersion(); }
+            public void onPageFinished(WebView v, String u) {
+                inmersion();
+                if (splash != null) { root.removeView(splash); splash = null; }
+            }
 
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, android.webkit.WebResourceError e) {
@@ -66,6 +74,15 @@ public class MainActivity extends Activity {
             }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        splash = new TextView(this);
+        splash.setText("LA GRADA");
+        splash.setTextColor(0xFFB6F36A);
+        splash.setTextSize(30);
+        splash.setTypeface(Typeface.DEFAULT_BOLD);
+        splash.setLetterSpacing(0.3f);
+        splash.setGravity(Gravity.CENTER);
+        splash.setBackgroundColor(0xFF06080A);
+        root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         web.loadUrl(URL);
         inmersion();
