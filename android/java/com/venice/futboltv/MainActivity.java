@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
-        s.setUserAgentString(s.getUserAgentString() + " LaGrada/1.4");
+        s.setUserAgentString(s.getUserAgentString() + " LaGrada/1.5");
         web.setBackgroundColor(0xFF06080A);
         web.setWebViewClient(new WebViewClient() {
             @Override
