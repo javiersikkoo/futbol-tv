@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -23,6 +24,12 @@ public class MainActivity extends Activity {
     private View video;
     private WebChromeClient.CustomViewCallback cb;
     private TextView splash;
+    private String modo = "lista";
+
+    public class Puente {
+        @JavascriptInterface
+        public void setModo(String m) { modo = m; }
+    }
 
     @Override
     protected void onCreate(Bundle st) {
@@ -36,7 +43,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
-        s.setUserAgentString(s.getUserAgentString() + " LaGrada/1.3");
+        s.setUserAgentString(s.getUserAgentString() + " LaGrada/1.4");
         web.setBackgroundColor(0xFF06080A);
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -73,6 +80,7 @@ public class MainActivity extends Activity {
                 cb = null;
             }
         });
+        web.addJavascriptInterface(new Puente(), "Android");
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         splash = new TextView(this);
         splash.setText("LA GRADA");
@@ -110,6 +118,10 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (video != null) { web.getWebChromeClient().onHideCustomView(); return; }
+        if (!"lista".equals(modo)) {
+            web.evaluateJavascript("window.atras&&window.atras()", null);
+            return;
+        }
         if (web != null && web.canGoBack()) { web.goBack(); return; }
         super.onBackPressed();
     }
