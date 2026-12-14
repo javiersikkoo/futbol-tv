@@ -26,7 +26,8 @@
       "target": [
         "dmg"
       ],
-      "category": "public.app-category.entertainment"
+      "category": "public.app-category.entertainment",
+      "identity": null
     },
     "nsis": {
       "oneClick": true,
@@ -35,7 +36,8 @@
     },
     "dmg": {
       "artifactName": "LaGrada.dmg"
-    }
+    },
+    "afterPack": "scripts/sign.js"
   },
   "description": "La Grada",
   "author": "javiersikkoo",
